@@ -7,6 +7,7 @@ use Brainstud\FileVault\FileVaultServiceProvider;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Storage;
 use Orchestra\Testbench\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 class FileVaultTest extends TestCase
 {
@@ -77,7 +78,7 @@ class FileVaultTest extends TestCase
         return Storage::put($fileName, $fileContents);
     }
 
-    /** @test */
+    #[Test]
     public function test_encrypt_generates_a_file()
     {
         $this->generateFile($fileName = 'file.txt');
@@ -90,7 +91,7 @@ class FileVaultTest extends TestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function test_encrypt_copy_generates_a_file()
     {
         $this->generateFile($fileName = 'file.txt');
@@ -103,7 +104,7 @@ class FileVaultTest extends TestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function test_it_can_encrypt_a_file_using_a_different_destination_name()
     {
         $this->generateFile($fileName = 'file.txt');
@@ -116,7 +117,7 @@ class FileVaultTest extends TestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function test_encrypt_deletes_the_original()
     {
         $this->generateFile($fileName = 'file.txt');
@@ -129,7 +130,7 @@ class FileVaultTest extends TestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function test_encrypt_copy_keeps_the_original()
     {
         $this->generateFile($fileName = 'file.txt');
@@ -142,7 +143,7 @@ class FileVaultTest extends TestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function test_decrypt()
     {
         $this->generateFile($fileName = 'file.txt');
@@ -156,7 +157,7 @@ class FileVaultTest extends TestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function test_decrypt_using_a_different_destination_name()
     {
         $this->generateFile($fileName = 'file.txt');
@@ -170,7 +171,7 @@ class FileVaultTest extends TestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function test_decrypt_deletes_the_encrypted_file()
     {
         $this->generateFile($fileName = 'file.txt');
@@ -184,7 +185,7 @@ class FileVaultTest extends TestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function test_decrypt_copy_keeps_the_encrypted_file()
     {
         $this->generateFile($fileName = 'file.txt');
@@ -198,7 +199,7 @@ class FileVaultTest extends TestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function test_a_decrypted_file_has_the_same_content_as_the_original_file()
     {
         $this->generateFile($fileName = 'file.txt');
@@ -213,7 +214,7 @@ class FileVaultTest extends TestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function test_it_can_encrypt_and_decrypt_using_a_user_generated_key()
     {
         $key = FileVault::generateKey();
@@ -230,7 +231,7 @@ class FileVaultTest extends TestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function test_it_can_stream_a_decrypted_file()
     {
         $this->generateFile($fileName = 'file.txt');
